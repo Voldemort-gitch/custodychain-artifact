@@ -1,0 +1,141 @@
+{
+  "captured_at": "2026-10-09T13:30:00Z",
+  "health": {
+    "ok": true,
+    "degraded": false,
+    "chain": {
+      "network": "sepolia",
+      "blockNumber": 11877531,
+      "contractAddress": "0xC2311870562C7E79c7ddd2Cc2c7dDF60968e9D6D"
+    },
+    "database": {
+      "connected": true
+    },
+    "operator": "0xBaEDC80378A972AfA215AD5De3dfD2Db756BFE8d",
+    "uptimeSeconds": 12
+  },
+  "stats": {
+    "totalBatches": 18,
+    "statusCounts": {
+      "OnTrack": 13,
+      "Stalled": 3,
+      "Diverted": 2
+    },
+    "percentOnTrack": 72.2,
+    "percentStalled": 16.7,
+    "percentDiverted": 11.1,
+    "totalWeightKg": 159,
+    "completedBatches": 5,
+    "avgTimeToCompletionSeconds": 58,
+    "stallThresholdSeconds": 60,
+    "network": "sepolia",
+    "contractAddress": "0xC2311870562C7E79c7ddd2Cc2c7dDF60968e9D6D",
+    "dataSource": "Sepolia on-chain demo data",
+    "generatedAt": "2026-10-09T13:05:18.708Z"
+  },
+  "entities": {
+    "count": 7,
+    "entities": [
+      {
+        "address": "0x271ac7695150F356B0edCa5f4E7546e357798F69",
+        "name": "Coastal Scrap Consolidators",
+        "role": "Aggregator",
+        "location": {
+          "city": "Chennai",
+          "state": "Tamil Nadu"
+        },
+        "notes": "Simulated consolidation facility",
+        "createdAt": null
+      },
+      {
+        "address": "0x1bABEC671ec953235958a9E2e6e568AD070b698F",
+        "name": "Deccan Recycling Aggregators",
+        "role": "Aggregator",
+        "location": {
+          "city": "Hyderabad",
+          "state": "Telangana"
+        },
+        "notes": "Simulated regional aggregation hub",
+        "createdAt": null
+      },
+      {
+        "address": "0x4Bd967B1581B94632b5D0a2116840C8929655d30",
+        "name": "GreenLeaf Collectors",
+        "role": "Collector",
+        "location": {
+          "city": "Pune",
+          "state": "Maharashtra"
+        },
+        "notes": "Simulated collection cooperative",
+        "createdAt": null
+      },
+      {
+        "address": "0x1bABEC671ec953235958a9E2e6e568AD070b698F",
+        "name": "Deccan Recycling Aggregators",
+        "role": "Aggregator",
+        "location": {
+          "city": "Hyderabad",
+          "state": "Telangana"
+        },
+        "notes": "Simulated regional aggregation hub",
+        "createdAt": null
+      },
+      {
+        "address": "0x4Bd967B1581B94632b5D0a2116840C8929655d30",
+        "name": "GreenLeaf Collectors",
+        "role": "Collector",
+        "location": {
+          "city": "Pune",
+          "state": "Maharashtra"
+        },
+        "notes": "Simulated collection cooperative",
+        "createdAt": null
+      },
+      {
+        "address": "0x331A7510825b045247e32a5eff9CAFbeACbF6Baf",
+        "name": "GreenLeaf Collectors",
+        "role": "Collector",
+        "location": {
+          "city": "Pune",
+          "state": "Maharashtra"
+        },
+        "notes": "Simulated collection cooperative",
+        "createdAt": null
+      },
+      {
+        "address": "0x65DAEe5c8c0d087886684246B408B60F3f68c491",
+        "name": "Sahyadri Formal Recyclers",
+        "role": "Recycler",
+        "location": {
+          "city": "Pune",
+          "state": "Maharashtra"
+        },
+        "notes": "Simulated formal recycler",
+        "createdAt": null
+      },
+      {
+        "address": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
+        "name":"Aggregator One",
+        "role":"Aggregator",
+        "city":"Chennai",
+        "state":"Tamil Nadu",
+        "notes":"Simulated aggregation hub"
+      }
+    ]
+  },
+  "contract": {
+    "address": "0xC2311870562C7E79c7ddd2Cc2c7dDF60968e9D6D",
+    "network": "Sepolia",
+    "blockNumber": 11566080,
+    "stallThresholdSeconds": 60,
+    "etherscan": "https://sepolia.etherscan.io/address/0xC2311870562C7E79c7ddd2Cc2c7dDF60968e9D6D"
+  },
+  "urls": {
+    "frontend": "https://custodychain-xi.vercel.app",
+    "api": "https://custodychain-api.onrender.com",
+    "health": "https://custodychain-api.onrender.com/api/health",
+    "stats": "https://custodychain-api.onrender.com/api/stats",
+    "entities": "https://custodychain-api.onrender.com/api/entities",
+    "etherscan": "https://sepolia.etherscan.io/address/0xC2311870562C7E79c7ddd2Cc2c7dDF60968e9D6D"
+  }
+}

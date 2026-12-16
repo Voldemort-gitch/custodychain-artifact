@@ -1,0 +1,24 @@
+{
+  "name": "custodychain",
+  "version": "0.1.0",
+  "description": "CustodyChain - cloud-blockchain prototype for transparent e-waste custody tracking and EPR compliance",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "seed:local": "hardhat run scripts/seed.js --network localhost",
+    "seed:sepolia": "hardhat run scripts/seed.js --network sepolia",
+    "wallet:create": "node scripts/create-wallet.js",
+    "preflight:local": "node scripts/preflight.js --network localhost",
+    "preflight:sepolia": "node scripts/preflight.js --network sepolia"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.2",
+    "dotenv": "^17.4.2",
+    "hardhat": "^2.29.1"
+  }
+}

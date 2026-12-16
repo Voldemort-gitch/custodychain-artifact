@@ -1,0 +1,34 @@
+# Render blueprint for the CustodyChain API.
+#
+# Creates the backend web service with one click from the repository
+# (Render dashboard -> New -> Blueprint). Secret values are entered in the
+# Render dashboard once and stored there; this file deliberately contains
+# no credentials.
+#
+# FRONTEND_ORIGIN must be set to the final Vercel URL (e.g.
+# https://custodychain.vercel.app) so CORS allows the dashboard origin.
+
+services:
+  - type: web
+    name: custodychain-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: SEPOLIA_RPC_URL
+        sync: false
+      - key: PRIVATE_KEY
+        sync: false
+      - key: CONTRACT_ADDRESS
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      # NOTE: do not set PORT here - Render injects its own PORT and
+      # requires the service to bind it for health checks to pass.
+      - key: FRONTEND_ORIGIN
+        sync: false

@@ -1,0 +1,200 @@
+# CustodyChain
+
+A cloud-blockchain framework prototype for transparent e-waste custody tracking and Extended Producer Responsibility (EPR) compliance in India, mapped to SDG 12, Target 12.5.
+
+CustodyChain models every custody handoff — Consumer → Collector → Aggregator → Recycler — as an individual on-chain transaction and automatically flags batches that stall or divert from the formal chain (simulating leakage into the informal sector).
+
+> **All data in this system is simulated.** No numbers shown in the UI represent real CPCB/MeitY statistics or real industry data.
+
+## Architecture
+
+```
+┌────────────────────┐      ┌─────────────────────┐
+│  React + Tailwind  │ HTTP │  Express API        │
+│  regulator         │────▶│  ethers.js client   │
+│  dashboard         │      │        │            │
+└────────────────────┘      │        ▼            │
+                            │  MongoDB Atlas      │
+                            │  (entity profiles)  │
+                            └────────┬────────────┘
+                                     │ RPC
+                                     ▼
+                          ┌──────────────────────┐
+                          │ CustodyChain.sol     │
+                          │ Sepolia testnet      │
+                          │ (Hardhat for dev)    │
+                          └──────────────────────┘
+```
+
+- **Smart contract** (`contracts/CustodyChain.sol`): batch registry, strict stage transitions, stall/diversion flagging, transfer history. Deployed to Sepolia; developed/tested against the local Hardhat Network.
+- **Backend** (`backend/`, Express + ethers.js): wraps contract calls, indexes transfer events into MongoDB Atlas, merges on-chain state with off-chain entity profiles, serves dashboard stats.
+- **Frontend** (`frontend/`, React + Tailwind CSS): overview dashboard with compliance stats, batch detail timeline, register/transfer forms, entity management.
+- **Off-chain store**: MongoDB Atlas holds only data too costly to put on-chain (entity profiles: name, role, simulated location).
+
+## Tool choices
+
+Where a choice was left open, the following were picked and used consistently throughout:
+
+| Choice | Decision | Reason |
+|---|---|---|
+| Web3 library | **ethers.js v6** | Clean contract abstraction, no extra peer deps |
+| RPC provider | **Alchemy** | Free tier, reliable Sepolia endpoint |
+| Backend host | **Render** | Free-tier web service, simple env-var config |
+| Frontend host | **Vercel** | Free tier, zero-config CRA/Vite deploys |
+| Package manager | **npm** | Ships with Node; no extra tooling |
+
+## Development stages
+
+The project was built in six stages:
+
+1. **Stage 1 — Scaffold**: Hardhat project structure, toolchain install, git hygiene, docs.
+2. **Stage 2 — Smart contract**: `CustodyChain.sol` (custom errors, NatSpec) + 27-test Chai suite.
+3. **Stage 3 — Deploy & seed scripts**: `scripts/deploy.js` and `scripts/seed.js`, runnable against both local network and Sepolia.
+4. **Stage 4 — Backend**: Express API covering the full route list, MongoDB Atlas wiring, smoke-tested end to end.
+5. **Stage 5 — Frontend**: React + Tailwind dashboard wired to the backend.
+6. **Stage 6 — Public deployment**: contract live on Sepolia with seeded demo data; backend hosted on Render; frontend hosted on Vercel.
+
+## Local development
+
+See [SETUP.md](SETUP.md) for exact Arch Linux setup instructions.
+
+```bash
+npm install          # install dependencies
+npx hardhat compile  # compile contracts
+npx hardhat test     # run the test suite (27 tests)
+npx hardhat node     # local blockchain
+```
+
+## Contract deployment & seed data
+
+```bash
+npx hardhat node                                   # terminal 1
+npm run deploy:local                               # terminal 2: deploy (60s stall threshold)
+npm run seed:local                                 # terminal 2: seed demo batches
+```
+
+`deploy.js` writes a deployment record to `deployments/<network>.json`; `seed.js` finds the contract through that record or the `CONTRACT_ADDRESS` env var.
+
+The seed script registers 18 simulated batches with every dashboard state represented: 5 fully Completed, 8 mid-chain OnTrack, 3 deliberately Stalled, and 2 deliberately Diverted. Locally it uses four distinct accounts for the custody roles; on Sepolia the single funded demo wallet plays all roles (the contract treats addresses as opaque custodians - roles live in off-chain profiles). Stall flagging needs the batch to sit still past the threshold: instant via EVM time travel locally, real waiting (~80 s) on Sepolia. Re-running against a populated contract is refused unless `SEED_FORCE=1`.
+
+## Backend API
+
+The Express backend (`backend/`) bridges the dashboard to the chain and MongoDB Atlas. It owns one operator wallet (`PRIVATE_KEY`) that submits every transaction; reads are merged on the fly: on-chain batch state + off-chain entity profiles keyed by wallet address.
+
+```bash
+cd backend
+cp .env.example .env    # fill in; for local dev point SEPOLIA_RPC_URL at the Hardhat node
+npm install
+npm run start           # or: npm run dev (node --watch)
+npm run smoke           # end-to-end check of every endpoint against a local stack
+```
+
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/api/health` | Chain reachability, database connectivity, operator address |
+| POST | `/api/batches` | Register a batch (`wasteCategory`, `weightKg`) |
+| GET | `/api/batches` | List batches, entity-enriched; filters `?status=&stage=&category=` |
+| GET | `/api/batches/:id` | Full detail + transfer timeline + party profiles |
+| POST | `/api/batches/:id/transfer` | Custody transfer (`toAddress`) |
+| POST | `/api/batches/:id/flag-stalled` | Permissionless stall check |
+| POST | `/api/batches/:id/mark-diverted` | Owner-only administrative action |
+| GET / POST | `/api/entities` | Manage simulated entity profiles |
+| GET | `/api/stats` | Totals, status percentages, tracked weight, avg time-to-completion |
+
+Behaviour worth knowing:
+
+- **Operator model**: transfers are custodian-gated on chain, so the API returns a precise `409 not_custodian` if a batch's current holder is another wallet. On the public demo the single demo wallet plays all roles, so this never blocks the UI flow.
+- **Graceful degradation**: if Atlas is unreachable, entity endpoints return 503 but all chain reads/writes keep working; `/api/health` reports `degraded`.
+- **On-chain reverts** are decoded into named errors (`threshold_not_reached`, `already_diverted`, ...) as 409 responses before gas is wasted where possible.
+
+### Backend deployment (Render, used in Stage 6)
+
+- New **Web Service** from the repository, root directory `backend/`
+- Build command: `npm install` · Start command: `npm start`
+- Environment variables: `SEPOLIA_RPC_URL`, `PRIVATE_KEY`, `CONTRACT_ADDRESS`, `MONGODB_URI`, `FRONTEND_ORIGIN` (set `PORT` only if you do not want Render's default)
+
+## Frontend dashboard
+
+React 19 + Tailwind CSS 4, built with Vite. Plain regulator-facing styling: slate/white palette, no gradients or decoration; a footer disclaimer marks all figures as simulated.
+
+```bash
+cd frontend
+npm install
+npm run dev      # dev server with API proxy to http://127.0.0.1:3001
+npm run build    # production bundle in dist/
+```
+
+The API base URL is read from `REACT_APP_API_BASE_URL`; when unset during development, calls go to the relative `/api` path which Vite proxies to the local backend.
+
+Views:
+
+| View | Route | Covers |
+|---|---|---|
+| Overview dashboard | `/` | Stat cards (total, % on-track/stalled/diverted, weight, avg completion), sortable + filterable batch table, register-batch form |
+| Batch detail | `/batches/:id` | Consumer→Collector→Aggregator→Recycler stepper with per-stage party/timestamps, transfer history, metadata |
+| Transfer custody | on batch detail | Party selector filtered by the next stage's role, or custom address; live stage update after mining |
+| Compliance actions | on batch detail | Admin-gated "Flag stalled check" / "Mark diverted" with confirmations |
+| Entities | `/entities` | List profiles grouped by role + create form |
+
+Every view has explicit loading, error (with retry), and empty states; mutations confirm via toasts and refresh affected lists without a manual browser reload. Rejected actions surface the backend's precise messages (e.g. custodian-gating or stall-threshold rejections).
+
+### Frontend deployment (Vercel, used in Stage 6)
+
+- Import the repository, root directory `frontend/` (Vite is auto-detected)
+- Build command: `npm run build` · Output directory: `dist`
+- Environment variable: `REACT_APP_API_BASE_URL=https://<render-backend>/api`
+
+## Deployment
+
+The live deployment follows the sequence below; repeat it to redeploy from scratch.
+
+1. **RPC endpoint** - create an Alchemy app for Ethereum Sepolia and copy its HTTPS URL into `SEPOLIA_RPC_URL`.
+2. **Demo wallet** - run `npm run wallet:create`, paste the printed `PRIVATE_KEY` line into `.env`, then fund the printed address via a faucet ([sepoliafaucet.com](https://sepoliafaucet.com), [Google Cloud Web3 faucet](https://cloud.google.com/application/web3/faucet/ethereum/sepolia)). About 0.02 ETH covers deploy + seed. This key must be the dedicated demo key - never a personal wallet.
+3. **Pre-flight** - `npm run preflight:sepolia` verifies the RPC, chain id, balance, and contract address before any gas is spent.
+4. **Deploy the contract** - `npm run deploy:sepolia`; the address lands in `deployments/sepolia.json`.
+5. **Database** - create a free Atlas M0 cluster; allow network access from `0.0.0.0/0` (Render's egress IPs vary); copy the connection string as `MONGODB_URI`.
+6. **Backend on Render** - create a Blueprint from this repo (`render.yaml` provisions it: root dir `backend/`, start `npm start`, health check `/api/health`) or follow [the manual steps](#backend-deployment-render-used-in-stage-6). Fill in the secret env vars in the dashboard. Do not set a fixed `PORT` - Render injects its own and health checks bind to it.
+7. **Seed the demo data** - set `CONTRACT_ADDRESS` from step 4, then `npm run seed:sepolia`. Expect roughly 10-15 minutes: ~55 transactions plus real-time stall-threshold waits.
+8. **Frontend on Vercel** - import the repo with root directory `frontend/` (`vercel.json` handles the build output and SPA rewrites); set `REACT_APP_API_BASE_URL=https://<render-url>/api`. The variable is baked in at build time, so redeploy after changing it.
+9. **Close the loop** - add the Vercel URL to `FRONTEND_ORIGIN` on Render and redeploy the backend so CORS accepts the dashboard origin.
+
+Redeploying later: repeat steps 3-4 (a fresh contract means re-seeding), then update `CONTRACT_ADDRESS` on Render.
+
+## Public demo URL
+
+- Frontend: **https://custodychain-xi.vercel.app**
+- Backend API: **https://custodychain-api.onrender.com** (health: `/api/health`)
+
+The Sepolia deployment is seeded with 18 simulated batches and entity profiles for every custody role; free-tier services may take ~50 s to wake on the first request after idle.
+
+## Contributions
+
+1. **End-to-end custody chain modeling** — each handoff is a discrete `transferCustody` transaction recorded on-chain with sender, receiver, stage pair, and timestamp; there is no single final attestation.
+2. **Stage-wise automated compliance verification** — `flagStalled` marks batches that exceed the stage time limit (`stallThresholdSeconds`) as `Stalled`; `markDiverted` records confirmed diversion, both flagged before certificate issuance rather than only at the end.
+3. **Informal-sector leakage measurement** — the `/api/stats` aggregate explicitly reports stalled/diverted proportions and total tracked weight, giving a simulated leakage metric for evaluation.
+
+## Repository layout
+
+```
+contracts/   CustodyChain.sol - batch registry, stage transitions, compliance flagging
+scripts/     deploy.js, seed.js, preflight.js, create-wallet.js
+test/        Hardhat + Chai test suite (27 tests)
+backend/     Express API (src/routes, src/contract.js, src/db.js) + smoke tests
+frontend/    React + Tailwind dashboard (Vite)
+eval/        Captured evaluation snapshots from the public deployment
+docs/        Figures used in the accompanying paper
+```
+
+## Evaluation data
+
+`eval/live-metrics.json` and `eval/live-entities.json` are point-in-time
+snapshots captured from the public deployment (`GET /api/health`,
+`/api/stats`, `/api/entities`). They record the seeded 18-batch state used
+for evaluation: status distribution, tracked weight, average time to
+completion, and the entity profiles backing the four custody roles. See
+[`eval/README.md`](eval/README.md) for the capture context. All values are
+simulated.
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).

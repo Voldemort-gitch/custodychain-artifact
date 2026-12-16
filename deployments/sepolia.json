@@ -1,0 +1,9 @@
+{
+  "network": "sepolia",
+  "address": "0xC2311870562C7E79c7ddd2Cc2c7dDF60968e9D6D",
+  "deployer": "0xBaEDC80378A972AfA215AD5De3dfD2Db756BFE8d",
+  "stallThresholdSeconds": 60,
+  "txHash": "0xb51141e56a353fa3dd6364d5f0ddae6081649abfde376d173850bde8a60917bd",
+  "blockNumber": 11566080,
+  "deployedAt": "2026-08-25T19:23:01.851Z"
+}

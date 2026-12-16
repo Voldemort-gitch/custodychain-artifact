@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Environment variables & deployment secrets
+.env
+.env.*
+!**/.env.example
+*.pem
+*.key
+wallet*.json
+*-secret*
+
+# Hardhat / Solidity generated build files
+artifacts/
+cache/
+typechain-types/
+coverage/
+coverage.json
+gasReporterOutput.json
+# Local deployment records are ephemeral (tied to throwaway chain state);
+# committed Sepolia records document the public demo address.
+deployments/localhost.json
+deployments/hardhat.json
+
+# Frontend build output
+frontend/build/
+frontend/dist/
+
+# Logs
+npm-debug.log*
+yarn-error.log*
+*.log
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

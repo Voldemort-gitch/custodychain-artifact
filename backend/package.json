@@ -1,0 +1,22 @@
+{
+  "name": "@custodychain/backend",
+  "version": "0.1.0",
+  "description": "CustodyChain Express API - bridges the React dashboard to the CustodyChain contract and MongoDB Atlas entity profiles",
+  "main": "src/server.js",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "smoke": "node scripts/smoke-test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "ethers": "^6.17.0",
+    "express": "^4.22.2",
+    "mongodb": "^6.21.0"
+  }
+}
