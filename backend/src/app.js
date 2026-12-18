@@ -49,19 +49,17 @@ app.get(
     }
 
     // Forces an actual round trip to MongoDB (unlike an empty address lookup).
-    let database = null;
-    let dbOk = true;
+    let dbStatus;
     try {
-      await db.entitiesCollection();
-      database = { connected: true };
+      dbStatus = await db.status();
     } catch {
-      dbOk = false;
-      database = { connected: false };
+      dbStatus = { connected: false, mode: "memory-fallback" };
     }
+    const database = { connected: dbStatus.connected, mode: dbStatus.mode };
 
     res.json({
       ok: chainOk,
-      degraded: !dbOk,
+      degraded: !dbStatus.connected,
       chain,
       database,
       operator: wallet.address,

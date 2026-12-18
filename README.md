@@ -104,7 +104,7 @@ npm run smoke           # end-to-end check of every endpoint against a local sta
 Behaviour worth knowing:
 
 - **Operator model**: transfers are custodian-gated on chain, so the API returns a precise `409 not_custodian` if a batch's current holder is another wallet. On the public demo the single demo wallet plays all roles, so this never blocks the UI flow.
-- **Graceful degradation**: if Atlas is unreachable, entity endpoints return 503 but all chain reads/writes keep working; `/api/health` reports `degraded`.
+- **Graceful degradation**: if Atlas is unreachable, entity endpoints serve the bundled seed profiles from an in-memory fallback (writes last until restart) while chain reads/writes keep working; `/api/health` reports `degraded` and `database.mode: "memory-fallback"`.
 - **On-chain reverts** are decoded into named errors (`threshold_not_reached`, `already_diverted`, ...) as 409 responses before gas is wasted where possible.
 
 ### Backend deployment (Render, used in Stage 6)

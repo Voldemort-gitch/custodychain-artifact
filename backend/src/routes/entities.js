@@ -34,8 +34,7 @@ function toDto(doc) {
 router.get(
   "/",
   asyncHandler(async (req, res) => {
-    const col = await db.entitiesCollection();
-    const docs = await col.find({}).sort({ role: 1, name: 1 }).toArray();
+    const docs = await db.listEntities();
     res.json({ count: docs.length, entities: docs.map(toDto) });
   })
 );
@@ -59,20 +58,18 @@ router.post(
     // Sanity-check against ethers so typos surface early.
     ethers.getAddress(address);
 
-    const col = await db.entitiesCollection();
+    const createdAt = Date.now();
     try {
-      const result = await col.insertOne({
+      const stored = await db.insertEntity({
         address,
         addressLower: address.toLowerCase(),
         name,
         role,
         location: { city, state },
         notes,
-        createdAt: Date.now(),
+        createdAt,
       });
-      res.status(201).json({
-        entity: toDto({ _id: result.insertedId, address, name, role, location: { city, state }, notes, createdAt: Date.now() }),
-      });
+      res.status(201).json({ entity: toDto(stored) });
     } catch (err) {
       if (err.code === 11000) {
         throw new ApiError(409, `An entity profile already exists for ${address}`, "duplicate_entity");
