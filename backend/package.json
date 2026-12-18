@@ -10,7 +10,8 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "smoke": "node scripts/smoke-test.js"
+    "smoke": "node scripts/smoke-test.js",
+    "seed:entities": "node scripts/seed-entities.js"
   },
   "dependencies": {
     "cors": "^2.8.6",
