@@ -139,6 +139,18 @@ async function main() {
     JSON.stringify(s)
   );
 
+  expect(
+    "stats leakage metrics",
+    s.leakage &&
+      s.leakage.flaggedWeightKg === s.leakage.stalledWeightKg + s.leakage.divertedWeightKg &&
+      s.leakage.flaggedWeightKg > 0 &&
+      s.leakage.percentFlaggedWeight >= 0 &&
+      s.leakage.percentFlaggedWeight <= 100 &&
+      Object.keys(s.leakage.byCategory).length > 0 &&
+      Object.keys(s.leakage.byStage).length > 0,
+    JSON.stringify(s.leakage)
+  );
+
   // --- lifecycle through the API ----------------------------------------
   const reg = await post("/api/batches", { wasteCategory: "mobile", weightKg: 3 });
   const newId = reg.body.batch?.batchId;

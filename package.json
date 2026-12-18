@@ -14,7 +14,12 @@
     "seed:sepolia": "hardhat run scripts/seed.js --network sepolia",
     "wallet:create": "node scripts/create-wallet.js",
     "preflight:local": "node scripts/preflight.js --network localhost",
-    "preflight:sepolia": "node scripts/preflight.js --network sepolia"
+    "preflight:sepolia": "node scripts/preflight.js --network sepolia",
+    "eval:bench": "hardhat run eval/bench.js",
+    "eval:simulate": "node eval/simulate.js",
+    "eval:summary": "node eval/summarize.js",
+    "eval:all": "npm run eval:bench && npm run eval:simulate && npm run eval:summary",
+    "eval:live": "node eval/capture-live.js"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^6.1.2",

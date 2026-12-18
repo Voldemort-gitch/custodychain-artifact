@@ -54,7 +54,7 @@ cp .env.example .env
 
 ```bash
 npx hardhat compile    # compile contracts
-npx hardhat test       # run Chai test suite (27 tests)
+npx hardhat test       # run Chai test suite (29 tests)
 npx hardhat node       # start local blockchain on 127.0.0.1:8545
 
 npm run deploy:local   # deploy to the local node (60s stall threshold)

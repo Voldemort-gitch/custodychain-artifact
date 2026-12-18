@@ -1,0 +1,479 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-18T10:24:08.897Z",
+    "network": "hardhat-in-process",
+    "stallThresholdSeconds": 60,
+    "blockGasLimitAssumption": 30000000,
+    "scales": [
+      18,
+      50,
+      100
+    ],
+    "notes": [
+      "Gas is deterministic EVM gas used by the deployed Solidity 0.8.26 contracts (optimizer runs=200).",
+      "Local latency and throughput are Hardhat in-process automine measurements, not Sepolia network latency.",
+      "FinalCertificateBaseline records only one end-of-chain certificate per batch (no handoff history)."
+    ]
+  },
+  "scales": [
+    {
+      "batches": 18,
+      "custodyAddress": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "txCounts": {
+        "registerBatch": 18,
+        "transferCustody": 41,
+        "flagStalled": 3,
+        "markDiverted": 2,
+        "total": 64
+      },
+      "gas": {
+        "opGas": {
+          "registerBatch": {
+            "samples": 18,
+            "mean": 158557,
+            "median": 162982,
+            "p95": 162982,
+            "min": 143070,
+            "max": 162982
+          },
+          "transferCustody": {
+            "samples": 41,
+            "mean": 139888,
+            "median": 132803,
+            "p95": 149891,
+            "min": 132803,
+            "max": 149891
+          },
+          "flagStalled": {
+            "samples": 3,
+            "mean": 33304,
+            "median": 33304,
+            "p95": 33304,
+            "min": 33304,
+            "max": 33304
+          },
+          "markDiverted": {
+            "samples": 2,
+            "mean": 32903,
+            "median": 32903,
+            "p95": 32903,
+            "min": 32903,
+            "max": 32903
+          }
+        },
+        "fullChainGasMean": 718110.2,
+        "fullChainGasBreakdownPct": {
+          "registerBatch": 22.1,
+          "transfers": 77.9
+        }
+      },
+      "baselineFinalCertificate": {
+        "issueCertificateGas": {
+          "samples": 18,
+          "mean": 135723,
+          "median": 140148,
+          "p95": 140148,
+          "min": 120236,
+          "max": 140148
+        },
+        "gasSavingsVsCustodyChainPct": 81.1,
+        "custodyChainVsBaselineCostRatio": 5.29,
+        "localLatencyMs": {
+          "samples": 18,
+          "mean": 1.348,
+          "median": 1.089,
+          "p95": 2.924,
+          "min": 0.784,
+          "max": 2.924
+        }
+      },
+      "localLatencyMs": {
+        "registerBatch": {
+          "samples": 18,
+          "mean": 2.414,
+          "median": 2.379,
+          "p95": 3.95,
+          "min": 1.143,
+          "max": 3.95
+        },
+        "transferCustody": {
+          "samples": 41,
+          "mean": 2.298,
+          "median": 2.191,
+          "p95": 3.664,
+          "min": 1.277,
+          "max": 3.725
+        },
+        "flagStalled": {
+          "samples": 3,
+          "mean": 2.474,
+          "median": 2.396,
+          "p95": 3.018,
+          "min": 2.007,
+          "max": 3.018
+        },
+        "markDiverted": {
+          "samples": 2,
+          "mean": 1.969,
+          "median": 1.38,
+          "p95": 2.558,
+          "min": 1.38,
+          "max": 2.558
+        }
+      },
+      "localThroughput": {
+        "setupSeconds": 0.15,
+        "txPerSecond": 425,
+        "note": "Hardhat in-process automine; not representative of public Sepolia throughput"
+      },
+      "views": {
+        "getBatch1": {
+          "samples": 30,
+          "mean": 0.557,
+          "median": 0.435,
+          "p95": 1.082,
+          "min": 0.291,
+          "max": 1.795
+        },
+        "getAllBatches": {
+          "samples": 30,
+          "mean": 3.228,
+          "median": 2.89,
+          "p95": 5.427,
+          "min": 1.949,
+          "max": 5.947
+        },
+        "getBatchHistory1": {
+          "samples": 30,
+          "mean": 0.91,
+          "median": 0.811,
+          "p95": 1.388,
+          "min": 0.583,
+          "max": 1.671
+        },
+        "getBatchHistoryCompleted": {
+          "samples": 30,
+          "mean": 0.884,
+          "median": 0.854,
+          "p95": 1.224,
+          "min": 0.693,
+          "max": 1.265
+        }
+      },
+      "theoretical": {
+        "fullBatchesPer30MGasBlock": 41,
+        "txPerFullBatch": 5
+      }
+    },
+    {
+      "batches": 50,
+      "custodyAddress": "0xa513E6E4b8f2a923D98304ec87F64353C4D5C853",
+      "txCounts": {
+        "registerBatch": 50,
+        "transferCustody": 117,
+        "flagStalled": 7,
+        "markDiverted": 4,
+        "total": 178
+      },
+      "gas": {
+        "opGas": {
+          "registerBatch": {
+            "samples": 50,
+            "mean": 159000,
+            "median": 162982,
+            "p95": 162982,
+            "min": 143070,
+            "max": 162982
+          },
+          "transferCustody": {
+            "samples": 117,
+            "mean": 139667,
+            "median": 132803,
+            "p95": 149891,
+            "min": 132803,
+            "max": 149891
+          },
+          "flagStalled": {
+            "samples": 7,
+            "mean": 33304,
+            "median": 33304,
+            "p95": 33304,
+            "min": 33304,
+            "max": 33304
+          },
+          "markDiverted": {
+            "samples": 4,
+            "mean": 32903,
+            "median": 32903,
+            "p95": 32903,
+            "min": 32903,
+            "max": 32903
+          }
+        },
+        "fullChainGasMean": 717669.2,
+        "fullChainGasBreakdownPct": {
+          "registerBatch": 22.2,
+          "transfers": 77.8
+        }
+      },
+      "baselineFinalCertificate": {
+        "issueCertificateGas": {
+          "samples": 50,
+          "mean": 136166,
+          "median": 140148,
+          "p95": 140148,
+          "min": 120236,
+          "max": 140148
+        },
+        "gasSavingsVsCustodyChainPct": 81,
+        "custodyChainVsBaselineCostRatio": 5.27,
+        "localLatencyMs": {
+          "samples": 50,
+          "mean": 2.206,
+          "median": 2.149,
+          "p95": 3.177,
+          "min": 1.316,
+          "max": 3.391
+        }
+      },
+      "localLatencyMs": {
+        "registerBatch": {
+          "samples": 50,
+          "mean": 1.289,
+          "median": 0.874,
+          "p95": 3.023,
+          "min": 0.609,
+          "max": 3.808
+        },
+        "transferCustody": {
+          "samples": 117,
+          "mean": 1.409,
+          "median": 0.991,
+          "p95": 3.569,
+          "min": 0.633,
+          "max": 5.257
+        },
+        "flagStalled": {
+          "samples": 7,
+          "mean": 1.824,
+          "median": 1.587,
+          "p95": 2.535,
+          "min": 1.431,
+          "max": 2.535
+        },
+        "markDiverted": {
+          "samples": 4,
+          "mean": 1.949,
+          "median": 1.391,
+          "p95": 3.501,
+          "min": 0.571,
+          "max": 3.501
+        }
+      },
+      "localThroughput": {
+        "setupSeconds": 0.25,
+        "txPerSecond": 708.2,
+        "note": "Hardhat in-process automine; not representative of public Sepolia throughput"
+      },
+      "views": {
+        "getBatch1": {
+          "samples": 30,
+          "mean": 1.135,
+          "median": 0.977,
+          "p95": 1.976,
+          "min": 0.664,
+          "max": 2.171
+        },
+        "getAllBatches": {
+          "samples": 30,
+          "mean": 9.771,
+          "median": 8.434,
+          "p95": 17.094,
+          "min": 5.153,
+          "max": 17.774
+        },
+        "getBatchHistory1": {
+          "samples": 30,
+          "mean": 0.62,
+          "median": 0.562,
+          "p95": 0.966,
+          "min": 0.459,
+          "max": 1.564
+        },
+        "getBatchHistoryCompleted": {
+          "samples": 30,
+          "mean": 0.585,
+          "median": 0.557,
+          "p95": 0.735,
+          "min": 0.47,
+          "max": 0.785
+        }
+      },
+      "theoretical": {
+        "fullBatchesPer30MGasBlock": 41,
+        "txPerFullBatch": 5
+      }
+    },
+    {
+      "batches": 100,
+      "custodyAddress": "0xc6e7DF5E7b4f2A278906862b61205850344D4e7d",
+      "txCounts": {
+        "registerBatch": 100,
+        "transferCustody": 234,
+        "flagStalled": 15,
+        "markDiverted": 10,
+        "total": 359
+      },
+      "gas": {
+        "opGas": {
+          "registerBatch": {
+            "samples": 100,
+            "mean": 159000,
+            "median": 162982,
+            "p95": 162982,
+            "min": 143070,
+            "max": 162982
+          },
+          "transferCustody": {
+            "samples": 234,
+            "mean": 139740,
+            "median": 132803,
+            "p95": 149891,
+            "min": 132803,
+            "max": 149891
+          },
+          "flagStalled": {
+            "samples": 15,
+            "mean": 33304,
+            "median": 33304,
+            "p95": 33304,
+            "min": 33304,
+            "max": 33304
+          },
+          "markDiverted": {
+            "samples": 10,
+            "mean": 32903,
+            "median": 32903,
+            "p95": 32903,
+            "min": 32903,
+            "max": 32903
+          }
+        },
+        "fullChainGasMean": 717961.3,
+        "fullChainGasBreakdownPct": {
+          "registerBatch": 22.1,
+          "transfers": 77.9
+        }
+      },
+      "baselineFinalCertificate": {
+        "issueCertificateGas": {
+          "samples": 100,
+          "mean": 136166,
+          "median": 140148,
+          "p95": 140148,
+          "min": 120236,
+          "max": 140148
+        },
+        "gasSavingsVsCustodyChainPct": 81,
+        "custodyChainVsBaselineCostRatio": 5.27,
+        "localLatencyMs": {
+          "samples": 100,
+          "mean": 1.753,
+          "median": 1.696,
+          "p95": 2.807,
+          "min": 0.797,
+          "max": 5.766
+        }
+      },
+      "localLatencyMs": {
+        "registerBatch": {
+          "samples": 100,
+          "mean": 1.789,
+          "median": 1.572,
+          "p95": 3.313,
+          "min": 0.703,
+          "max": 4.597
+        },
+        "transferCustody": {
+          "samples": 234,
+          "mean": 1.918,
+          "median": 1.792,
+          "p95": 3.354,
+          "min": 0.755,
+          "max": 6.916
+        },
+        "flagStalled": {
+          "samples": 15,
+          "mean": 2.102,
+          "median": 2.347,
+          "p95": 3.093,
+          "min": 1.349,
+          "max": 3.093
+        },
+        "markDiverted": {
+          "samples": 10,
+          "mean": 1.323,
+          "median": 0.933,
+          "p95": 2.475,
+          "min": 0.668,
+          "max": 2.475
+        }
+      },
+      "localThroughput": {
+        "setupSeconds": 0.68,
+        "txPerSecond": 531.6,
+        "note": "Hardhat in-process automine; not representative of public Sepolia throughput"
+      },
+      "views": {
+        "getBatch1": {
+          "samples": 30,
+          "mean": 1.128,
+          "median": 1.114,
+          "p95": 1.59,
+          "min": 0.685,
+          "max": 1.619
+        },
+        "getAllBatches": {
+          "samples": 30,
+          "mean": 20.166,
+          "median": 19.275,
+          "p95": 32.157,
+          "min": 12.137,
+          "max": 35.017
+        },
+        "getBatchHistory1": {
+          "samples": 30,
+          "mean": 0.997,
+          "median": 0.749,
+          "p95": 1.691,
+          "min": 0.567,
+          "max": 3.456
+        },
+        "getBatchHistoryCompleted": {
+          "samples": 30,
+          "mean": 1.383,
+          "median": 1.477,
+          "p95": 2.171,
+          "min": 0.727,
+          "max": 2.49
+        }
+      },
+      "theoretical": {
+        "fullBatchesPer30MGasBlock": 41,
+        "txPerFullBatch": 5
+      }
+    }
+  ],
+  "centralizedBaseline": {
+    "note": "In-memory JS Map write; reference lower bound only (no durability, tamper-evidence, or multi-party trust)",
+    "operations": 2000,
+    "writeLatencyMicroseconds": {
+      "samples": 2000,
+      "mean": 0.151,
+      "median": 0.115,
+      "p95": 0.19,
+      "min": 0.08,
+      "max": 10.108
+    }
+  }
+}

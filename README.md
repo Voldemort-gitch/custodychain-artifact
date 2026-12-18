@@ -2,7 +2,7 @@
 
 A cloud-blockchain framework prototype for transparent e-waste custody tracking and Extended Producer Responsibility (EPR) compliance in India, mapped to SDG 12, Target 12.5.
 
-CustodyChain models every custody handoff — Consumer → Collector → Aggregator → Recycler — as an individual on-chain transaction and automatically flags batches that stall or divert from the formal chain (simulating leakage into the informal sector).
+CustodyChain models every custody handoff — Consumer → Collector → Aggregator → Recycler — as an individual on-chain transaction. It supports stage-wise stall detection (permissionless `flagStalled`, plus an optional polling keeper) and owner-recorded diversion flags before the end of the chain (simulating leakage into the informal sector).
 
 > **All data in this system is simulated.** No numbers shown in the UI represent real CPCB/MeitY statistics or real industry data.
 
@@ -48,7 +48,7 @@ Where a choice was left open, the following were picked and used consistently th
 The project was built in six stages:
 
 1. **Stage 1 — Scaffold**: Hardhat project structure, toolchain install, git hygiene, docs.
-2. **Stage 2 — Smart contract**: `CustodyChain.sol` (custom errors, NatSpec) + 27-test Chai suite.
+2. **Stage 2 — Smart contract**: `CustodyChain.sol` (custom errors, NatSpec) + 27 deterministic Chai tests, plus 2 randomized invariant tests in the research extension (29 total).
 3. **Stage 3 — Deploy & seed scripts**: `scripts/deploy.js` and `scripts/seed.js`, runnable against both local network and Sepolia.
 4. **Stage 4 — Backend**: Express API covering the full route list, MongoDB Atlas wiring, smoke-tested end to end.
 5. **Stage 5 — Frontend**: React + Tailwind dashboard wired to the backend.
@@ -61,7 +61,7 @@ See [SETUP.md](SETUP.md) for exact Arch Linux setup instructions.
 ```bash
 npm install          # install dependencies
 npx hardhat compile  # compile contracts
-npx hardhat test     # run the test suite (27 tests)
+npx hardhat test     # run the test suite (29 tests)
 npx hardhat node     # local blockchain
 ```
 
@@ -87,6 +87,9 @@ cp .env.example .env    # fill in; for local dev point SEPOLIA_RPC_URL at the Ha
 npm install
 npm run start           # or: npm run dev (node --watch)
 npm run smoke           # end-to-end check of every endpoint against a local stack
+npm run test:unit       # keeper unit tests (node:test, no chain needed)
+npm run keeper -- --once --dry-run   # permissionless stall keeper (optional; not enabled on Render)
+# WARNING: do not run keeper against the live demo — it will flag the 8 seeded OnTrack batches once they age past 60s and change the curated 13/3/2 dashboard state.
 ```
 
 | Method | Route | Purpose |
@@ -99,11 +102,11 @@ npm run smoke           # end-to-end check of every endpoint against a local sta
 | POST | `/api/batches/:id/flag-stalled` | Permissionless stall check |
 | POST | `/api/batches/:id/mark-diverted` | Owner-only administrative action |
 | GET / POST | `/api/entities` | Manage simulated entity profiles |
-| GET | `/api/stats` | Totals, status percentages, tracked weight, avg time-to-completion |
+| GET | `/api/stats` | Totals, status percentages, tracked weight, avg time-to-completion, explicit leakage proxy (`leakage` object) |
 
 Behaviour worth knowing:
 
-- **Operator model**: transfers are custodian-gated on chain, so the API returns a precise `409 not_custodian` if a batch's current holder is another wallet. On the public demo the single demo wallet plays all roles, so this never blocks the UI flow.
+- **Operator model**: transfers are custodian-gated on chain, so the API returns a precise `409 not_custodian` if a batch's current holder is another wallet. On the public demo the single demo wallet plays all roles; this *does* reject transfers from a seeded batch once custody has moved to another address. Use a custom recipient equal to the current custodian, or transfer only a freshly registered batch, during a demo.
 - **Graceful degradation**: if Atlas is unreachable, entity endpoints serve the bundled seed profiles from an in-memory fallback (writes last until restart) while chain reads/writes keep working; `/api/health` reports `degraded` and `database.mode: "memory-fallback"`.
 - **On-chain reverts** are decoded into named errors (`threshold_not_reached`, `already_diverted`, ...) as 409 responses before gas is wasted where possible.
 
@@ -170,30 +173,46 @@ The Sepolia deployment is seeded with 18 simulated batches and entity profiles f
 ## Contributions
 
 1. **End-to-end custody chain modeling** — each handoff is a discrete `transferCustody` transaction recorded on-chain with sender, receiver, stage pair, and timestamp; there is no single final attestation.
-2. **Stage-wise automated compliance verification** — `flagStalled` marks batches that exceed the stage time limit (`stallThresholdSeconds`) as `Stalled`; `markDiverted` records confirmed diversion, both flagged before certificate issuance rather than only at the end.
-3. **Informal-sector leakage measurement** — the `/api/stats` aggregate explicitly reports stalled/diverted proportions and total tracked weight, giving a simulated leakage metric for evaluation.
+2. **Stage-wise compliance verification** — permissionless `flagStalled` marks batches that exceed the stage time limit (`stallThresholdSeconds`) as `Stalled` (the optional `backend/scripts/keeper.js` polls and submits eligible flags); `markDiverted` is an owner action that records confirmed diversion. Both statuses are visible before end-of-chain certificate issuance.
+3. **Informal-sector leakage measurement** — `/api/stats` reports an explicit `leakage` proxy: flagged batches/weight, stalled (at-risk) vs diverted (confirmed) weight, percentage of batches/weight flagged, and by-category/by-stage breakdowns. These are batch weights in a simulated model, not measured physical loss.
 
 ## Repository layout
 
 ```
 contracts/   CustodyChain.sol - batch registry, stage transitions, compliance flagging
 scripts/     deploy.js, seed.js, preflight.js, create-wallet.js
-test/        Hardhat + Chai test suite (27 tests)
-backend/     Express API (src/routes, src/contract.js, src/db.js) + smoke tests
+test/        Hardhat + Chai suite: 27 deterministic tests + 2 randomized invariant tests
+backend/     Express API (src/routes, src/keeper.js, src/contract.js, src/db.js), keeper CLI, smoke/unit tests
 frontend/    React + Tailwind dashboard (Vite)
-eval/        Captured evaluation snapshots from the public deployment
-docs/        Figures used in the accompanying paper
+eval/        Reproducible RQ1–RQ3 evaluation scripts, results and live snapshots
+docs/        Formal state machine/invariants/threat model + paper figures
 ```
 
-## Evaluation data
+## Research evaluation
 
-`eval/live-metrics.json` and `eval/live-entities.json` are point-in-time
-snapshots captured from the public deployment (`GET /api/health`,
-`/api/stats`, `/api/entities`). They record the seeded 18-batch state used
-for evaluation: status distribution, tracked weight, average time to
-completion, and the entity profiles backing the four custody roles. See
-[`eval/README.md`](eval/README.md) for the capture context. All values are
-simulated.
+Reproduce the research experiments from the repo root:
+
+```bash
+npm run eval:all        # bench + simulate + markdown summary
+npm run test:unit --prefix backend   # keeper unit tests
+npx hardhat test        # 29 tests incl. randomized invariants
+```
+
+- **Formal model & threat model**: [`docs/formal-model.md`](docs/formal-model.md)
+- **Evaluation methodology**: [`eval/README.md`](eval/README.md)
+- **Paper-ready tables**: [`eval/results/summary.md`](eval/results/summary.md)
+
+Highlights from simulated workloads (details in the links above):
+
+- **RQ1 (earlier detection)**: stage-wise detection precedes end-only certification by mean 173.8s across finite-delay scenarios (range 50–330s); permanent stalls are detected 100% stage-wise vs 0% by an end-only baseline.
+- **RQ2 (gas/scale)**: ~718k gas per full 5-transaction lifecycle (register + 4 handoffs) vs ~136k gas for a final-certificate-only baseline (5.27–5.29×); view aggregation scales linearly (≈3→20ms local at 18→100 batches across runs); local Hardhat throughput varies by run (observed ≈425–906 tx/s, not public-network latency).
+- **RQ3 (threshold sensitivity)**: 60s threshold achieves zero false positives on light/demo workloads but must be raised to ≥120s on the heavy workload (normal stage times 50–90s).
+
+`eval/live-metrics.json` and `eval/live-entities.json` are historical live
+snapshots (October 2026, before the `leakage` field was added); the seeded
+18-batch totals they show are unchanged. The Oct 2026 live capture also
+predates the Atlas pause/resume; current `/api/health` reports Atlas
+connected. All values are simulated.
 
 ## License
 

@@ -11,7 +11,9 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "smoke": "node scripts/smoke-test.js",
-    "seed:entities": "node scripts/seed-entities.js"
+    "seed:entities": "node scripts/seed-entities.js",
+    "keeper": "node scripts/keeper.js",
+    "test:unit": "node --test test/*.test.js"
   },
   "dependencies": {
     "cors": "^2.8.6",

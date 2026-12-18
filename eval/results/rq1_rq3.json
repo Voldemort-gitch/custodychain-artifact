@@ -1,0 +1,660 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-18T10:24:11.734Z",
+    "simulation": "deterministic discrete-time, all values simulated",
+    "researchQuestions": {
+      "RQ1": "Earlier detection than end-of-chain certification?",
+      "RQ3": "Sensitivity to threshold and workload vs baselines?"
+    }
+  },
+  "rq1": {
+    "assumptions": {
+      "nominalStageSeconds": [
+        35,
+        45,
+        30,
+        40
+      ],
+      "nominalTotalSeconds": 150,
+      "stallThresholdSeconds": 60,
+      "sla": "Nominal registration-to-completion duration (150s); end-only check flags batches exceeding it at completion",
+      "diversionNote": "Diverted is a manual owner action in the prototype, not an automatic detector, so RQ1 models stalls only."
+    },
+    "finiteDelayScenarios": [
+      {
+        "injectedStage": 0,
+        "injectedStageName": "Consumer",
+        "extraDelaySeconds": 70,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 60,
+        "endOnlyDetectionTimeSeconds": 220,
+        "leadTimeSeconds": 160
+      },
+      {
+        "injectedStage": 1,
+        "injectedStageName": "Collector",
+        "extraDelaySeconds": 70,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 95,
+        "endOnlyDetectionTimeSeconds": 220,
+        "leadTimeSeconds": 125
+      },
+      {
+        "injectedStage": 2,
+        "injectedStageName": "Aggregator",
+        "extraDelaySeconds": 70,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 140,
+        "endOnlyDetectionTimeSeconds": 220,
+        "leadTimeSeconds": 80
+      },
+      {
+        "injectedStage": 3,
+        "injectedStageName": "Recycler",
+        "extraDelaySeconds": 70,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 170,
+        "endOnlyDetectionTimeSeconds": 220,
+        "leadTimeSeconds": 50
+      },
+      {
+        "injectedStage": 0,
+        "injectedStageName": "Consumer",
+        "extraDelaySeconds": 90,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 60,
+        "endOnlyDetectionTimeSeconds": 240,
+        "leadTimeSeconds": 180
+      },
+      {
+        "injectedStage": 1,
+        "injectedStageName": "Collector",
+        "extraDelaySeconds": 90,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 95,
+        "endOnlyDetectionTimeSeconds": 240,
+        "leadTimeSeconds": 145
+      },
+      {
+        "injectedStage": 2,
+        "injectedStageName": "Aggregator",
+        "extraDelaySeconds": 90,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 140,
+        "endOnlyDetectionTimeSeconds": 240,
+        "leadTimeSeconds": 100
+      },
+      {
+        "injectedStage": 3,
+        "injectedStageName": "Recycler",
+        "extraDelaySeconds": 90,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 170,
+        "endOnlyDetectionTimeSeconds": 240,
+        "leadTimeSeconds": 70
+      },
+      {
+        "injectedStage": 0,
+        "injectedStageName": "Consumer",
+        "extraDelaySeconds": 120,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 60,
+        "endOnlyDetectionTimeSeconds": 270,
+        "leadTimeSeconds": 210
+      },
+      {
+        "injectedStage": 1,
+        "injectedStageName": "Collector",
+        "extraDelaySeconds": 120,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 95,
+        "endOnlyDetectionTimeSeconds": 270,
+        "leadTimeSeconds": 175
+      },
+      {
+        "injectedStage": 2,
+        "injectedStageName": "Aggregator",
+        "extraDelaySeconds": 120,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 140,
+        "endOnlyDetectionTimeSeconds": 270,
+        "leadTimeSeconds": 130
+      },
+      {
+        "injectedStage": 3,
+        "injectedStageName": "Recycler",
+        "extraDelaySeconds": 120,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 170,
+        "endOnlyDetectionTimeSeconds": 270,
+        "leadTimeSeconds": 100
+      },
+      {
+        "injectedStage": 0,
+        "injectedStageName": "Consumer",
+        "extraDelaySeconds": 180,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 60,
+        "endOnlyDetectionTimeSeconds": 330,
+        "leadTimeSeconds": 270
+      },
+      {
+        "injectedStage": 1,
+        "injectedStageName": "Collector",
+        "extraDelaySeconds": 180,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 95,
+        "endOnlyDetectionTimeSeconds": 330,
+        "leadTimeSeconds": 235
+      },
+      {
+        "injectedStage": 2,
+        "injectedStageName": "Aggregator",
+        "extraDelaySeconds": 180,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 140,
+        "endOnlyDetectionTimeSeconds": 330,
+        "leadTimeSeconds": 190
+      },
+      {
+        "injectedStage": 3,
+        "injectedStageName": "Recycler",
+        "extraDelaySeconds": 180,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 170,
+        "endOnlyDetectionTimeSeconds": 330,
+        "leadTimeSeconds": 160
+      },
+      {
+        "injectedStage": 0,
+        "injectedStageName": "Consumer",
+        "extraDelaySeconds": 240,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 60,
+        "endOnlyDetectionTimeSeconds": 390,
+        "leadTimeSeconds": 330
+      },
+      {
+        "injectedStage": 1,
+        "injectedStageName": "Collector",
+        "extraDelaySeconds": 240,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 95,
+        "endOnlyDetectionTimeSeconds": 390,
+        "leadTimeSeconds": 295
+      },
+      {
+        "injectedStage": 2,
+        "injectedStageName": "Aggregator",
+        "extraDelaySeconds": 240,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 140,
+        "endOnlyDetectionTimeSeconds": 390,
+        "leadTimeSeconds": 250
+      },
+      {
+        "injectedStage": 3,
+        "injectedStageName": "Recycler",
+        "extraDelaySeconds": 240,
+        "flaggedByStageWise": true,
+        "stageWiseDetectionTimeSeconds": 170,
+        "endOnlyDetectionTimeSeconds": 390,
+        "leadTimeSeconds": 220
+      }
+    ],
+    "finiteDelaySummary": {
+      "scenarios": 20,
+      "flaggedRate": 1,
+      "meanLeadTimeSeconds": 173.8,
+      "minLeadTimeSeconds": 50,
+      "maxLeadTimeSeconds": 330
+    },
+    "permanentStallScenarios": [
+      {
+        "stalledStage": 0,
+        "stalledStageName": "Consumer",
+        "stageWiseDetection": true,
+        "stageWiseDetectionTimeSeconds": 60,
+        "endOnlyDetection": false,
+        "note": "End-only certification never sees a batch that never completes"
+      },
+      {
+        "stalledStage": 1,
+        "stalledStageName": "Collector",
+        "stageWiseDetection": true,
+        "stageWiseDetectionTimeSeconds": 95,
+        "endOnlyDetection": false,
+        "note": "End-only certification never sees a batch that never completes"
+      },
+      {
+        "stalledStage": 2,
+        "stalledStageName": "Aggregator",
+        "stageWiseDetection": true,
+        "stageWiseDetectionTimeSeconds": 140,
+        "endOnlyDetection": false,
+        "note": "End-only certification never sees a batch that never completes"
+      },
+      {
+        "stalledStage": 3,
+        "stalledStageName": "Recycler",
+        "stageWiseDetection": true,
+        "stageWiseDetectionTimeSeconds": 170,
+        "endOnlyDetection": false,
+        "note": "End-only certification never sees a batch that never completes"
+      }
+    ],
+    "permanentStallSummary": {
+      "stageWiseDetectionRate": 1,
+      "endOnlyDetectionRate": 0,
+      "meanStageWiseDetectionSecondsFromRegistration": 116.3
+    }
+  },
+  "rq3": {
+    "assumptions": {
+      "batchesPerWorkload": 1000,
+      "injectedStallRate": 0.15,
+      "injectedExtraDelaySeconds": 90,
+      "normalStageDistribution": "Uniform per-stage duration in the listed [min,max] seconds; all data simulated",
+      "detectionDefinition": "TP = injected stall stage duration >= threshold; FP = a normal batch has any stage duration >= threshold; detection time measured from batch registration",
+      "endOnlyBaseline": "Flags at completion when total duration exceeds SLA = 4 * max normal stage duration; detects neither permanent stalls nor early handoff delays"
+    },
+    "workloads": [
+      {
+        "workload": {
+          "name": "light",
+          "normalMinSeconds": 10,
+          "normalMaxSeconds": 25
+        },
+        "batches": 1000,
+        "injectedStallRate": 0.15,
+        "injectedExtraDelaySeconds": 90,
+        "slaSeconds": 100,
+        "endOnlyBaseline": {
+          "slaSeconds": 100,
+          "truePositives": 155,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "trueNegatives": 845,
+          "truePositiveRate": 1,
+          "falsePositiveRate": 0,
+          "precision": 1,
+          "meanDetectionSecondsFromRegistration": 159.2,
+          "meanLeadVsStageWiseSeconds": 73.5
+        },
+        "thresholds": [
+          {
+            "thresholdSeconds": 15,
+            "truePositives": 155,
+            "falseNegatives": 0,
+            "falsePositives": 837,
+            "trueNegatives": 8,
+            "truePositiveRate": 1,
+            "falsePositiveRate": 0.991,
+            "precision": 0.156,
+            "meanDetectionSecondsFromRegistration": 40.7
+          },
+          {
+            "thresholdSeconds": 30,
+            "truePositives": 155,
+            "falseNegatives": 0,
+            "falsePositives": 0,
+            "trueNegatives": 845,
+            "truePositiveRate": 1,
+            "falsePositiveRate": 0,
+            "precision": 1,
+            "meanDetectionSecondsFromRegistration": 55.7
+          },
+          {
+            "thresholdSeconds": 45,
+            "truePositives": 155,
+            "falseNegatives": 0,
+            "falsePositives": 0,
+            "trueNegatives": 845,
+            "truePositiveRate": 1,
+            "falsePositiveRate": 0,
+            "precision": 1,
+            "meanDetectionSecondsFromRegistration": 70.7
+          },
+          {
+            "thresholdSeconds": 60,
+            "truePositives": 155,
+            "falseNegatives": 0,
+            "falsePositives": 0,
+            "trueNegatives": 845,
+            "truePositiveRate": 1,
+            "falsePositiveRate": 0,
+            "precision": 1,
+            "meanDetectionSecondsFromRegistration": 85.7
+          },
+          {
+            "thresholdSeconds": 90,
+            "truePositives": 155,
+            "falseNegatives": 0,
+            "falsePositives": 0,
+            "trueNegatives": 845,
+            "truePositiveRate": 1,
+            "falsePositiveRate": 0,
+            "precision": 1,
+            "meanDetectionSecondsFromRegistration": 115.7
+          },
+          {
+            "thresholdSeconds": 120,
+            "truePositives": 0,
+            "falseNegatives": 155,
+            "falsePositives": 0,
+            "trueNegatives": 845,
+            "truePositiveRate": 0,
+            "falsePositiveRate": 0,
+            "precision": 0,
+            "meanDetectionSecondsFromRegistration": null
+          },
+          {
+            "thresholdSeconds": 150,
+            "truePositives": 0,
+            "falseNegatives": 155,
+            "falsePositives": 0,
+            "trueNegatives": 845,
+            "truePositiveRate": 0,
+            "falsePositiveRate": 0,
+            "precision": 0,
+            "meanDetectionSecondsFromRegistration": null
+          },
+          {
+            "thresholdSeconds": 180,
+            "truePositives": 0,
+            "falseNegatives": 155,
+            "falsePositives": 0,
+            "trueNegatives": 845,
+            "truePositiveRate": 0,
+            "falsePositiveRate": 0,
+            "precision": 0,
+            "meanDetectionSecondsFromRegistration": null
+          },
+          {
+            "thresholdSeconds": 240,
+            "truePositives": 0,
+            "falseNegatives": 155,
+            "falsePositives": 0,
+            "trueNegatives": 845,
+            "truePositiveRate": 0,
+            "falsePositiveRate": 0,
+            "precision": 0,
+            "meanDetectionSecondsFromRegistration": null
+          }
+        ],
+        "recommendedThresholdsAtZeroFalsePositives": [
+          30,
+          45,
+          60,
+          90,
+          120,
+          150,
+          180,
+          240
+        ]
+      },
+      {
+        "workload": {
+          "name": "demo",
+          "normalMinSeconds": 25,
+          "normalMaxSeconds": 50
+        },
+        "batches": 1000,
+        "injectedStallRate": 0.15,
+        "injectedExtraDelaySeconds": 90,
+        "slaSeconds": 200,
+        "endOnlyBaseline": {
+          "slaSeconds": 200,
+          "truePositives": 135,
+          "falseNegatives": 2,
+          "falsePositives": 0,
+          "trueNegatives": 863,
+          "truePositiveRate": 0.985,
+          "falsePositiveRate": 0,
+          "precision": 1,
+          "meanDetectionSecondsFromRegistration": 239.7,
+          "meanLeadVsStageWiseSeconds": 120.7
+        },
+        "thresholds": [
+          {
+            "thresholdSeconds": 15,
+            "truePositives": 137,
+            "falseNegatives": 0,
+            "falsePositives": 863,
+            "trueNegatives": 0,
+            "truePositiveRate": 1,
+            "falsePositiveRate": 1,
+            "precision": 0.137,
+            "meanDetectionSecondsFromRegistration": 73.7
+          },
+          {
+            "thresholdSeconds": 30,
+            "truePositives": 137,
+            "falseNegatives": 0,
+            "falsePositives": 863,
+            "trueNegatives": 0,
+            "truePositiveRate": 1,
+            "falsePositiveRate": 1,
+            "precision": 0.137,
+            "meanDetectionSecondsFromRegistration": 88.7
+          },
+          {
+            "thresholdSeconds": 45,
+            "truePositives": 137,
+            "falseNegatives": 0,
+            "falsePositives": 502,
+            "trueNegatives": 361,
+            "truePositiveRate": 1,
+            "falsePositiveRate": 0.582,
+            "precision": 0.214,
+            "meanDetectionSecondsFromRegistration": 103.7
+          },
+          {
+            "thresholdSeconds": 60,
+            "truePositives": 137,
+            "falseNegatives": 0,
+            "falsePositives": 0,
+            "trueNegatives": 863,
+            "truePositiveRate": 1,
+            "falsePositiveRate": 0,
+            "precision": 1,
+            "meanDetectionSecondsFromRegistration": 118.7
+          },
+          {
+            "thresholdSeconds": 90,
+            "truePositives": 137,
+            "falseNegatives": 0,
+            "falsePositives": 0,
+            "trueNegatives": 863,
+            "truePositiveRate": 1,
+            "falsePositiveRate": 0,
+            "precision": 1,
+            "meanDetectionSecondsFromRegistration": 148.7
+          },
+          {
+            "thresholdSeconds": 120,
+            "truePositives": 110,
+            "falseNegatives": 27,
+            "falsePositives": 0,
+            "trueNegatives": 863,
+            "truePositiveRate": 0.803,
+            "falsePositiveRate": 0,
+            "precision": 1,
+            "meanDetectionSecondsFromRegistration": 178.6
+          },
+          {
+            "thresholdSeconds": 150,
+            "truePositives": 0,
+            "falseNegatives": 137,
+            "falsePositives": 0,
+            "trueNegatives": 863,
+            "truePositiveRate": 0,
+            "falsePositiveRate": 0,
+            "precision": 0,
+            "meanDetectionSecondsFromRegistration": null
+          },
+          {
+            "thresholdSeconds": 180,
+            "truePositives": 0,
+            "falseNegatives": 137,
+            "falsePositives": 0,
+            "trueNegatives": 863,
+            "truePositiveRate": 0,
+            "falsePositiveRate": 0,
+            "precision": 0,
+            "meanDetectionSecondsFromRegistration": null
+          },
+          {
+            "thresholdSeconds": 240,
+            "truePositives": 0,
+            "falseNegatives": 137,
+            "falsePositives": 0,
+            "trueNegatives": 863,
+            "truePositiveRate": 0,
+            "falsePositiveRate": 0,
+            "precision": 0,
+            "meanDetectionSecondsFromRegistration": null
+          }
+        ],
+        "recommendedThresholdsAtZeroFalsePositives": [
+          60,
+          90,
+          120,
+          150,
+          180,
+          240
+        ]
+      },
+      {
+        "workload": {
+          "name": "heavy",
+          "normalMinSeconds": 50,
+          "normalMaxSeconds": 90
+        },
+        "batches": 1000,
+        "injectedStallRate": 0.15,
+        "injectedExtraDelaySeconds": 90,
+        "slaSeconds": 360,
+        "endOnlyBaseline": {
+          "slaSeconds": 360,
+          "truePositives": 105,
+          "falseNegatives": 56,
+          "falsePositives": 0,
+          "trueNegatives": 839,
+          "truePositiveRate": 0.652,
+          "falsePositiveRate": 0,
+          "precision": 1,
+          "meanDetectionSecondsFromRegistration": 383.1,
+          "meanLeadVsStageWiseSeconds": 217.2
+        },
+        "thresholds": [
+          {
+            "thresholdSeconds": 15,
+            "truePositives": 161,
+            "falseNegatives": 0,
+            "falsePositives": 839,
+            "trueNegatives": 0,
+            "truePositiveRate": 1,
+            "falsePositiveRate": 1,
+            "precision": 0.161,
+            "meanDetectionSecondsFromRegistration": 113.6
+          },
+          {
+            "thresholdSeconds": 30,
+            "truePositives": 161,
+            "falseNegatives": 0,
+            "falsePositives": 839,
+            "trueNegatives": 0,
+            "truePositiveRate": 1,
+            "falsePositiveRate": 1,
+            "precision": 0.161,
+            "meanDetectionSecondsFromRegistration": 128.6
+          },
+          {
+            "thresholdSeconds": 45,
+            "truePositives": 161,
+            "falseNegatives": 0,
+            "falsePositives": 839,
+            "trueNegatives": 0,
+            "truePositiveRate": 1,
+            "falsePositiveRate": 1,
+            "precision": 0.161,
+            "meanDetectionSecondsFromRegistration": 143.6
+          },
+          {
+            "thresholdSeconds": 60,
+            "truePositives": 161,
+            "falseNegatives": 0,
+            "falsePositives": 835,
+            "trueNegatives": 4,
+            "truePositiveRate": 1,
+            "falsePositiveRate": 0.995,
+            "precision": 0.162,
+            "meanDetectionSecondsFromRegistration": 158.6
+          },
+          {
+            "thresholdSeconds": 90,
+            "truePositives": 161,
+            "falseNegatives": 0,
+            "falsePositives": 3,
+            "trueNegatives": 836,
+            "truePositiveRate": 1,
+            "falsePositiveRate": 0.004,
+            "precision": 0.982,
+            "meanDetectionSecondsFromRegistration": 188.6
+          },
+          {
+            "thresholdSeconds": 120,
+            "truePositives": 161,
+            "falseNegatives": 0,
+            "falsePositives": 0,
+            "trueNegatives": 839,
+            "truePositiveRate": 1,
+            "falsePositiveRate": 0,
+            "precision": 1,
+            "meanDetectionSecondsFromRegistration": 218.6
+          },
+          {
+            "thresholdSeconds": 150,
+            "truePositives": 110,
+            "falseNegatives": 51,
+            "falsePositives": 0,
+            "trueNegatives": 839,
+            "truePositiveRate": 0.683,
+            "falsePositiveRate": 0,
+            "precision": 1,
+            "meanDetectionSecondsFromRegistration": 253
+          },
+          {
+            "thresholdSeconds": 180,
+            "truePositives": 0,
+            "falseNegatives": 161,
+            "falsePositives": 0,
+            "trueNegatives": 839,
+            "truePositiveRate": 0,
+            "falsePositiveRate": 0,
+            "precision": 0,
+            "meanDetectionSecondsFromRegistration": null
+          },
+          {
+            "thresholdSeconds": 240,
+            "truePositives": 0,
+            "falseNegatives": 161,
+            "falsePositives": 0,
+            "trueNegatives": 839,
+            "truePositiveRate": 0,
+            "falsePositiveRate": 0,
+            "precision": 0,
+            "meanDetectionSecondsFromRegistration": null
+          }
+        ],
+        "recommendedThresholdsAtZeroFalsePositives": [
+          120,
+          150,
+          180,
+          240
+        ]
+      }
+    ]
+  }
+}
