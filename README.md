@@ -208,11 +208,12 @@ Highlights from simulated workloads (details in the links above):
 - **RQ2 (gas/scale)**: ~718k gas per full 5-transaction lifecycle (register + 4 handoffs) vs ~136k gas for a final-certificate-only baseline (5.27–5.29×); view aggregation scales linearly (≈3→20ms local at 18→100 batches across runs); local Hardhat throughput varies by run (observed ≈425–906 tx/s, not public-network latency).
 - **RQ3 (threshold sensitivity)**: 60s threshold achieves zero false positives on light/demo workloads but must be raised to ≥120s on the heavy workload (normal stage times 50–90s).
 
-`eval/live-metrics.json` and `eval/live-entities.json` are historical live
-snapshots (October 2026, before the `leakage` field was added); the seeded
-18-batch totals they show are unchanged. The Oct 2026 live capture also
-predates the Atlas pause/resume; current `/api/health` reports Atlas
-connected. All values are simulated.
+`eval/live-metrics.json` and `eval/live-entities.json` are fresh point-in-time
+snapshots captured from the public deployment (`npm run eval:live`) after
+the September/October outage fix and the `leakage` rollout: 18 batches, 7
+entities, Atlas connected, and leakage `flaggedBatches=5`,
+`flaggedWeightKg=52` (25 stalled + 27 diverted; 27.8% of batches, 32.7% of
+weight). All values are simulated.
 
 ## License
 

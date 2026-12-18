@@ -1,18 +1,19 @@
 {
-  "captured_at": "2026-10-09T13:30:00Z",
+  "captured_at": "2026-12-18T10:25:21.536Z",
   "health": {
     "ok": true,
     "degraded": false,
     "chain": {
       "network": "sepolia",
-      "blockNumber": 11877531,
+      "blockNumber": 12362202,
       "contractAddress": "0xC2311870562C7E79c7ddd2Cc2c7dDF60968e9D6D"
     },
     "database": {
-      "connected": true
+      "connected": true,
+      "mode": "mongodb"
     },
     "operator": "0xBaEDC80378A972AfA215AD5De3dfD2Db756BFE8d",
-    "uptimeSeconds": 12
+    "uptimeSeconds": 22
   },
   "stats": {
     "totalBatches": 18,
@@ -27,11 +28,134 @@
     "totalWeightKg": 159,
     "completedBatches": 5,
     "avgTimeToCompletionSeconds": 58,
+    "leakage": {
+      "definition": "Simulated leakage proxy: Stalled weight (at-risk) + Diverted weight (confirmed diversion); weights are batch weights, not measured physical loss.",
+      "flaggedBatches": 5,
+      "flaggedWeightKg": 52,
+      "stalledWeightKg": 25,
+      "divertedWeightKg": 27,
+      "percentFlaggedBatches": 27.8,
+      "percentFlaggedWeight": 32.7,
+      "byCategory": {
+        "Mobile": {
+          "batches": 4,
+          "onTrack": 3,
+          "stalled": 1,
+          "diverted": 0,
+          "totalWeightKg": 6,
+          "stalledWeightKg": 2,
+          "divertedWeightKg": 0,
+          "flaggedWeightKg": 2,
+          "leakageWeightPercent": 1.3
+        },
+        "Laptop": {
+          "batches": 4,
+          "onTrack": 3,
+          "stalled": 0,
+          "diverted": 1,
+          "totalWeightKg": 15,
+          "stalledWeightKg": 0,
+          "divertedWeightKg": 5,
+          "flaggedWeightKg": 5,
+          "leakageWeightPercent": 3.1
+        },
+        "Battery": {
+          "batches": 3,
+          "onTrack": 2,
+          "stalled": 1,
+          "diverted": 0,
+          "totalWeightKg": 18,
+          "stalledWeightKg": 7,
+          "divertedWeightKg": 0,
+          "flaggedWeightKg": 7,
+          "leakageWeightPercent": 4.4
+        },
+        "PCB": {
+          "batches": 4,
+          "onTrack": 3,
+          "stalled": 1,
+          "diverted": 0,
+          "totalWeightKg": 50,
+          "stalledWeightKg": 16,
+          "divertedWeightKg": 0,
+          "flaggedWeightKg": 16,
+          "leakageWeightPercent": 10.1
+        },
+        "Other": {
+          "batches": 3,
+          "onTrack": 2,
+          "stalled": 0,
+          "diverted": 1,
+          "totalWeightKg": 70,
+          "stalledWeightKg": 0,
+          "divertedWeightKg": 22,
+          "flaggedWeightKg": 22,
+          "leakageWeightPercent": 13.8
+        }
+      },
+      "byStage": {
+        "Consumer": {
+          "batches": 1,
+          "onTrack": 0,
+          "stalled": 1,
+          "diverted": 0,
+          "totalWeightKg": 2,
+          "stalledWeightKg": 2,
+          "divertedWeightKg": 0,
+          "flaggedWeightKg": 2,
+          "leakageWeightPercent": 1.3
+        },
+        "Collector": {
+          "batches": 5,
+          "onTrack": 3,
+          "stalled": 1,
+          "diverted": 1,
+          "totalWeightKg": 38,
+          "stalledWeightKg": 7,
+          "divertedWeightKg": 5,
+          "flaggedWeightKg": 12,
+          "leakageWeightPercent": 7.5
+        },
+        "Aggregator": {
+          "batches": 5,
+          "onTrack": 3,
+          "stalled": 1,
+          "diverted": 1,
+          "totalWeightKg": 80,
+          "stalledWeightKg": 16,
+          "divertedWeightKg": 22,
+          "flaggedWeightKg": 38,
+          "leakageWeightPercent": 23.9
+        },
+        "Recycler": {
+          "batches": 2,
+          "onTrack": 2,
+          "stalled": 0,
+          "diverted": 0,
+          "totalWeightKg": 5,
+          "stalledWeightKg": 0,
+          "divertedWeightKg": 0,
+          "flaggedWeightKg": 0,
+          "leakageWeightPercent": 0
+        },
+        "Completed": {
+          "batches": 5,
+          "onTrack": 5,
+          "stalled": 0,
+          "diverted": 0,
+          "totalWeightKg": 34,
+          "stalledWeightKg": 0,
+          "divertedWeightKg": 0,
+          "flaggedWeightKg": 0,
+          "leakageWeightPercent": 0
+        }
+      }
+    },
     "stallThresholdSeconds": 60,
     "network": "sepolia",
     "contractAddress": "0xC2311870562C7E79c7ddd2Cc2c7dDF60968e9D6D",
     "dataSource": "Sepolia on-chain demo data",
-    "generatedAt": "2026-10-09T13:05:18.708Z"
+    "generatedAt": "2026-12-18T10:25:19.838Z"
   },
   "entities": {
     "count": 7,
@@ -67,72 +191,64 @@
           "state": "Maharashtra"
         },
         "notes": "Simulated collection cooperative",
-        "createdAt": null
+        "createdAt": "2026-08-25T18:48:49.720Z"
       },
       {
-        "address": "0x1bABEC671ec953235958a9E2e6e568AD070b698F",
-        "name": "Deccan Recycling Aggregators",
-        "role": "Aggregator",
+        "address": "0x4f5a63080fC5B2514d4e1302634DB4B81084fe8a",
+        "name": "Campus E-Waste Drive",
+        "role": "Consumer",
         "location": {
-          "city": "Hyderabad",
-          "state": "Telangana"
+          "city": "Bengaluru",
+          "state": "Karnataka"
         },
-        "notes": "Simulated regional aggregation hub",
+        "notes": "Simulated bulk consumer collection point",
         "createdAt": null
       },
       {
-        "address": "0x4Bd967B1581B94632b5D0a2116840C8929655d30",
-        "name": "GreenLeaf Collectors",
-        "role": "Collector",
+        "address": "0xE43CffC929a426344c318D82D103fD84b4dB7C66",
+        "name": "Sharma Household Drop-off",
+        "role": "Consumer",
         "location": {
-          "city": "Pune",
+          "city": "Nagpur",
           "state": "Maharashtra"
         },
-        "notes": "Simulated collection cooperative",
+        "notes": "Simulated consumer returning end-of-life devices",
         "createdAt": null
       },
       {
-        "address": "0x331A7510825b045247e32a5eff9CAFbeACbF6Baf",
-        "name": "GreenLeaf Collectors",
-        "role": "Collector",
+        "address": "0xDF5feD1D3EDE1657ABCC444D8c27deCF353e90F0",
+        "name": "Ganga Resource Recovery",
+        "role": "Recycler",
         "location": {
-          "city": "Pune",
-          "state": "Maharashtra"
+          "city": "Kanpur",
+          "state": "Uttar Pradesh"
         },
-        "notes": "Simulated collection cooperative",
+        "notes": "Simulated formal recycling plant",
         "createdAt": null
       },
       {
-        "address": "0x65DAEe5c8c0d087886684246B408B60F3f68c491",
+        "address": "0x26A8208668Ee49D6Bb3d36Baf6F6bf9AD54C93f6",
         "name": "Sahyadri Formal Recyclers",
         "role": "Recycler",
         "location": {
           "city": "Pune",
           "state": "Maharashtra"
         },
-        "notes": "Simulated formal recycler",
+        "notes": "Simulated CPCB-registered formal recycler",
         "createdAt": null
-      },
-      {
-        "address": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
-        "name":"Aggregator One",
-        "role":"Aggregator",
-        "city":"Chennai",
-        "state":"Tamil Nadu",
-        "notes":"Simulated aggregation hub"
       }
     ]
   },
   "contract": {
     "address": "0xC2311870562C7E79c7ddd2Cc2c7dDF60968e9D6D",
-    "network": "Sepolia",
-    "blockNumber": 11566080,
+    "network": "sepolia",
+    "blockNumber": 12362202,
     "stallThresholdSeconds": 60,
     "etherscan": "https://sepolia.etherscan.io/address/0xC2311870562C7E79c7ddd2Cc2c7dDF60968e9D6D"
   },
   "urls": {
     "frontend": "https://custodychain-xi.vercel.app",
-    "api": "https://custodychain-api.onrender.com",
+    "api": "https://custodychain-api.onrender.com/api",
     "health": "https://custodychain-api.onrender.com/api/health",
     "stats": "https://custodychain-api.onrender.com/api/stats",
     "entities": "https://custodychain-api.onrender.com/api/entities",

@@ -1,82 +1,83 @@
 {
-    "count": 7,
-    "entities": [
-        {
-            "address": "0x271ac7695150F356B0edCa5f4E7546e357798F69",
-            "name": "Coastal Scrap Consolidators",
-            "role": "Aggregator",
-            "location": {
-                "city": "Chennai",
-                "state": "Tamil Nadu"
-            },
-            "notes": "Simulated consolidation facility",
-            "createdAt": null
-        },
-        {
-            "address": "0x1bABEC671ec953235958a9E2e6e568AD070b698F",
-            "name": "Deccan Recycling Aggregators",
-            "role": "Aggregator",
-            "location": {
-                "city": "Hyderabad",
-                "state": "Telangana"
-            },
-            "notes": "Simulated regional aggregation hub",
-            "createdAt": null
-        },
-        {
-            "address": "0x4Bd967B1581B94632b5D0a2116840C8929655d30",
-            "name": "GreenLeaf Collectors",
-            "role": "Collector",
-            "location": {
-                "city": "Pune",
-                "state": "Maharashtra"
-            },
-            "notes": "Simulated collection cooperative",
-            "createdAt": "2026-08-25T18:48:49.720Z"
-        },
-        {
-            "address": "0x4f5a63080fC5B2514d4e1302634DB4B81084fe8a",
-            "name": "Campus E-Waste Drive",
-            "role": "Consumer",
-            "location": {
-                "city": "Bengaluru",
-                "state": "Karnataka"
-            },
-            "notes": "Simulated bulk consumer collection point",
-            "createdAt": null
-        },
-        {
-            "address": "0xE43CffC929a426344c318D82D103fD84b4dB7C66",
-            "name": "Sharma Household Drop-off",
-            "role": "Consumer",
-            "location": {
-                "city": "Nagpur",
-                "state": "Maharashtra"
-            },
-            "notes": "Simulated consumer returning end-of-life devices",
-            "createdAt": null
-        },
-        {
-            "address": "0xDF5feD1D3EDE1657ABCC444D8c27deCF353e90F0",
-            "name": "Ganga Resource Recovery",
-            "role": "Recycler",
-            "location": {
-                "city": "Kanpur",
-                "state": "Uttar Pradesh"
-            },
-            "notes": "Simulated formal recycling plant",
-            "createdAt": null
-        },
-        {
-            "address": "0x26A8208668Ee49D6Bb3d36Baf6F6bf9AD54C93f6",
-            "name": "Sahyadri Formal Recyclers",
-            "role": "Recycler",
-            "location": {
-                "city": "Pune",
-                "state": "Maharashtra"
-            },
-            "notes": "Simulated CPCB-registered formal recycler",
-            "createdAt": null
-        }
-    ]
+  "captured_at": "2026-12-18T10:25:21.536Z",
+  "count": 7,
+  "entities": [
+    {
+      "address": "0x271ac7695150F356B0edCa5f4E7546e357798F69",
+      "name": "Coastal Scrap Consolidators",
+      "role": "Aggregator",
+      "location": {
+        "city": "Chennai",
+        "state": "Tamil Nadu"
+      },
+      "notes": "Simulated consolidation facility",
+      "createdAt": null
+    },
+    {
+      "address": "0x1bABEC671ec953235958a9E2e6e568AD070b698F",
+      "name": "Deccan Recycling Aggregators",
+      "role": "Aggregator",
+      "location": {
+        "city": "Hyderabad",
+        "state": "Telangana"
+      },
+      "notes": "Simulated regional aggregation hub",
+      "createdAt": null
+    },
+    {
+      "address": "0x4Bd967B1581B94632b5D0a2116840C8929655d30",
+      "name": "GreenLeaf Collectors",
+      "role": "Collector",
+      "location": {
+        "city": "Pune",
+        "state": "Maharashtra"
+      },
+      "notes": "Simulated collection cooperative",
+      "createdAt": "2026-08-25T18:48:49.720Z"
+    },
+    {
+      "address": "0x4f5a63080fC5B2514d4e1302634DB4B81084fe8a",
+      "name": "Campus E-Waste Drive",
+      "role": "Consumer",
+      "location": {
+        "city": "Bengaluru",
+        "state": "Karnataka"
+      },
+      "notes": "Simulated bulk consumer collection point",
+      "createdAt": null
+    },
+    {
+      "address": "0xE43CffC929a426344c318D82D103fD84b4dB7C66",
+      "name": "Sharma Household Drop-off",
+      "role": "Consumer",
+      "location": {
+        "city": "Nagpur",
+        "state": "Maharashtra"
+      },
+      "notes": "Simulated consumer returning end-of-life devices",
+      "createdAt": null
+    },
+    {
+      "address": "0xDF5feD1D3EDE1657ABCC444D8c27deCF353e90F0",
+      "name": "Ganga Resource Recovery",
+      "role": "Recycler",
+      "location": {
+        "city": "Kanpur",
+        "state": "Uttar Pradesh"
+      },
+      "notes": "Simulated formal recycling plant",
+      "createdAt": null
+    },
+    {
+      "address": "0x26A8208668Ee49D6Bb3d36Baf6F6bf9AD54C93f6",
+      "name": "Sahyadri Formal Recyclers",
+      "role": "Recycler",
+      "location": {
+        "city": "Pune",
+        "state": "Maharashtra"
+      },
+      "notes": "Simulated CPCB-registered formal recycler",
+      "createdAt": null
+    }
+  ]
 }
